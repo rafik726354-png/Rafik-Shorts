@@ -1,7 +1,11 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { initializeApp, getApp, getApps } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
-import { Auth, getAuth, initializeAuth, getReactNativePersistence } from "firebase/auth";
+import { Auth, getAuth, initializeAuth } from "firebase/auth";
+// Firebase 12 exposes this at runtime through its React Native entry point,
+// but its shared TypeScript declarations currently omit the export.
+// @ts-expect-error React Native-specific Firebase Auth export
+import { getReactNativePersistence } from "firebase/auth";
 
 // Public client configuration from the Firebase Android app registration.
 // Access to user data is controlled by Firestore Security Rules and Firebase Auth.
