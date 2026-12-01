@@ -1,7 +1,7 @@
 // Free Cloudinary account required. Use an unsigned upload preset.
 // Never place an API secret in this client app.
-export const CLOUDINARY_CLOUD_NAME = "";
-export const CLOUDINARY_UPLOAD_PRESET = "";
+export const CLOUDINARY_CLOUD_NAME = "wu9ikg3n";
+export const CLOUDINARY_UPLOAD_PRESET = "rafik_shorts_video";
 export const cloudinaryReady = Boolean(CLOUDINARY_CLOUD_NAME && CLOUDINARY_UPLOAD_PRESET);
 
 export async function uploadVideo(uri: string): Promise<string> {
