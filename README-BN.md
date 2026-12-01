@@ -1,38 +1,24 @@
 # Rafik Shorts — Android Starter
 
-এটি Rafik Shorts-এর প্রথম Expo/React Native starter UI। এটি সম্পূর্ণ সামাজিক ভিডিও অ্যাপ নয়।
+## এই কমিটে যুক্ত হয়েছে
+- Firebase Authentication: ইমেইল/পাসওয়ার্ডে Sign up ও Login
+- AsyncStorage-এ লগইন সেশন ধরে রাখা
+- Firestore `users/{uid}`-এ প্রাথমিক প্রোফাইল সংরক্ষণ
+- Profile থেকে Logout
 
-## এখন যা আছে
-- Dark + electric blue UI
-- Home, Explore, Upload, Inbox ও Profile tab
-- বাংলা/English toggle
-- Demo video cards এবং local like toggle
-- ফোনের Gallery থেকে ভিডিও বাছাই
+## Firebase সেটআপ
+1. https://console.firebase.google.com/ খুলে একটি Firebase project তৈরি করুন।
+2. Authentication → Sign-in method → Email/Password চালু করুন।
+3. Firestore Database তৈরি করুন।
+4. Project settings → General → Your apps → Web app থেকে Firebase config কপি করুন।
+5. প্রজেক্টের root-এ `.env` ফাইল তৈরি করে `.env.example`-এর মতো মান বসান। `.env` কখনো GitHub-এ commit করবেন না।
+6. `firestore.rules` Firebase Console → Firestore → Rules-এ publish করুন।
+7. `npm install` চালিয়ে Expo পুনরায় চালু করুন: `npx expo start -c`।
 
-## এখনো যা তৈরি হয়নি
-- Firebase Authentication ও user profile database
-- ভিডিও সার্ভারে upload, transcoding, streaming ও CDN
-- বাস্তব likes/comments/follows এবং search
-- রিপোর্ট, ব্লক, moderation ও admin dashboard
-- Push notification, messaging, calls ও live streaming
-- Coins, gifts, creator payouts বা withdrawals
-- Android release APK signing এবং Play Store publishing
+## নিরাপত্তা
+- Firebase client config অ্যাপে ব্যবহার করা হয়; Firestore Security Rules ডেটা access নিয়ন্ত্রণ করে।
+- Service-account JSON, private key বা server secret কখনো অ্যাপে বা GitHub-এ রাখবেন না।
+- Email verification, password reset, abuse protection এবং আরও শক্ত production rules পরের hardening ধাপে প্রয়োজন।
 
-## চালানোর জন্য
-Node.js LTS এবং Android/Expo development environment প্রয়োজন।
-
-```bash
-npm install
-npx expo start
-```
-
-Expo Go দিয়ে development preview পরীক্ষা করা যায়। Android APK build-এর জন্য EAS Build account/configuration এবং signing setup প্রয়োজন হতে পারে।
-
-## Firebase
-Firebase project তৈরি করে Authentication, Firestore ও Storage configure করার পর `firebase.example.ts` কপি করে `firebase.ts` বানাতে হবে এবং প্রকৃত config বসাতে হবে। কোনো service-account private key বা server secret GitHub-এ commit করবেন না।
-
-## নিরাপত্তা ও নীতিমালা
-- UGC প্রকাশের আগে report/block/moderation এবং Terms/Privacy দরকার।
-- Rewarded ad-এর বিনিময়ে cash, crypto, gift card বা transferable reward দেবেন না।
-- Cash-out, paid coins বা betting/casino mechanics আইনগত ও payment-provider approval ছাড়া চালু করবেন না।
-- বাস্তব production-এ ভিডিও storage, processing ও bandwidth-এর খরচ হবে।
+## বর্তমান সীমাবদ্ধতা
+ভিডিও ফিড, ভিডিও upload/storage, বাস্তব likes/comments/follows, messaging, calls, moderation dashboard, push notifications এবং APK build এখনো সম্পন্ন নয়। Firebase config না বসানো পর্যন্ত login/register কাজ করবে না।
