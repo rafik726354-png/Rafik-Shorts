@@ -55,7 +55,7 @@ export default function App() {
   const [commentText, setCommentText] = useState("");
   const [chatId, setChatId] = useState<string | null>(null);
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
-  const [recipientEmail, setRecipientEmail] = useState("");
+  const [recipientUid, setRecipientUid] = useState("");
   const [messageText, setMessageText] = useState("");
   const [chatBusy, setChatBusy] = useState(false);
   const [bangla, setBangla] = useState(true);
@@ -103,6 +103,7 @@ export default function App() {
           uid: c.user.uid, displayName: displayName.trim(), email: email.trim().toLowerCase(),
           createdAt: serverTimestamp(), creatorLevel: 1
         });
+        await setDoc(doc(db, "publicProfiles", c.user.uid), { uid: c.user.uid, displayName: displayName.trim() });
       } else await signInWithEmailAndPassword(auth, email.trim(), password);
     } catch (e: any) {
       Alert.alert("অ্যাকাউন্ট সমস্যা", e?.code === "auth/email-already-in-use" ? "এই ইমেইলে অ্যাকাউন্ট আছে। লগইন করুন।" :
@@ -165,14 +166,13 @@ export default function App() {
   };
 
   const startChat = async () => {
-    if (!user || !recipientEmail.trim()) return;
+    if (!user || !recipientUid.trim()) return;
     setChatBusy(true);
     try {
-      const q = query(collection(db, "users"), where("email", "==", recipientEmail.trim().toLowerCase()), limit(1));
-      const found = await getDocs(q);
-      if (found.empty) { Alert.alert("ব্যবহারকারী পাওয়া যায়নি", "এই ইমেইলে Rafik Shorts অ্যাকাউন্ট নেই।"); return; }
-      const target = found.docs[0].id;
-      if (target === user.uid) { Alert.alert("নিজেকে মেসেজ করা যাবে না", "অন্য ব্যবহারকারীর ইমেইল দিন।"); return; }
+      const target = recipientUid.trim();
+      if (target === user.uid) { Alert.alert("নিজেকে মেসেজ করা যাবে না", "অন্য ব্যবহারকারীর UID দিন।"); return; }
+      const profile = await getDoc(doc(db, "publicProfiles", target));
+      if (!profile.exists()) { Alert.alert("ব্যবহারকারী পাওয়া যায়নি", "এই UID-তে Rafik Shorts অ্যাকাউন্ট নেই।"); return; }
       const id = [user.uid, target].sort().join("_");
       await setDoc(doc(db, "conversations", id), { memberUids: [user.uid, target], updatedAt: serverTimestamp() }, { merge: true });
       setChatId(id);
@@ -235,8 +235,8 @@ export default function App() {
 
     {tab === "Inbox" && <ScrollView contentContainerStyle={styles.content}><Text style={styles.heading}>Inbox · ব্যক্তিগত মেসেজ</Text>
       {!chatId ? <>
-        <Text style={styles.note}>যাকে মেসেজ পাঠাবেন, তার Rafik Shorts অ্যাকাউন্টের ইমেইল লিখুন।</Text>
-        <TextInput value={recipientEmail} onChangeText={setRecipientEmail} placeholder="প্রাপকের ইমেইল" placeholderTextColor="#778199" style={styles.input} autoCapitalize="none" keyboardType="email-address" />
+        <Text style={styles.note}>যাকে মেসেজ পাঠাবেন, তার Rafik Shorts User ID লিখুন।</Text>
+        <TextInput value={recipientUid} onChangeText={setRecipientUid} placeholder="প্রাপকের User ID" placeholderTextColor="#778199" style={styles.input} autoCapitalize="none" keyboardType="email-address" />
         <TouchableOpacity style={styles.primaryButton} onPress={startChat} disabled={chatBusy}>{chatBusy ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryText}>চ্যাট খুলুন</Text>}</TouchableOpacity>
       </> : <>
         <TouchableOpacity onPress={() => setChatId(null)}><Text style={styles.modeText}>← অন্য চ্যাট</Text></TouchableOpacity>
@@ -248,7 +248,7 @@ export default function App() {
 
     {tab === "Profile" && <ScrollView contentContainerStyle={styles.content}>
       <View style={styles.avatar}><Text style={styles.avatarText}>{(user.displayName || user.email || "R").charAt(0).toUpperCase()}</Text></View>
-      <Text style={styles.profileName}>{user.displayName || "Rafik Shorts User"}</Text><Text style={styles.note}>{user.email}</Text>
+      <Text style={styles.profileName}>{user.displayName || "Rafik Shorts User"}</Text><Text style={styles.note}>{user.email}</Text><Text selectable style={styles.note}>User ID: {user.uid}</Text>
       <Text style={styles.note}>আপনার প্রকাশিত ভিডিও: {videos.filter(v => v.ownerUid === user.uid).length}</Text>
       <TouchableOpacity style={styles.modeButton} onPress={() => signOut(auth)}><Text style={styles.modeText}>লগআউট</Text></TouchableOpacity>
     </ScrollView>}
