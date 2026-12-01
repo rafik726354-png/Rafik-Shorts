@@ -6,11 +6,13 @@ service cloud.firestore {
       allow create: if request.auth != null
         && request.auth.uid == userId
         && request.resource.data.uid == request.auth.uid
-        && request.resource.data.keys().hasOnly(['uid', 'displayName', 'email', 'createdAt', 'creatorLevel']);
+        && request.resource.data.keys().hasOnly(['uid', 'displayName', 'email', 'createdAt', 'creatorLevel'])
+        && request.resource.data.creatorLevel == 1;
       allow update: if request.auth != null
         && request.auth.uid == userId
         && request.resource.data.uid == resource.data.uid
-        && request.resource.data.email == resource.data.email;
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName']);
       allow delete: if false;
     }
   }
