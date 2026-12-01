@@ -3,18 +3,18 @@ import { initializeApp, getApp, getApps } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
 import { Auth, getAuth, initializeAuth, getReactNativePersistence } from "firebase/auth";
 
+// Public client configuration from the Firebase Android app registration.
+// Access to user data is controlled by Firestore Security Rules and Firebase Auth.
 const firebaseConfig = {
-  apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: process.env.EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID
+  apiKey: "AIzaSyCkiVnoNHpD1h2NktScCxtpx_gwrL4YTXw",
+  projectId: "rafik-shorts",
+  storageBucket: "rafik-shorts.firebasestorage.app",
+  messagingSenderId: "518994586377",
+  appId: "1:518994586377:android:0f547dec7564304d5f01d8"
 };
 
 export const firebaseConfigured = Boolean(
-  firebaseConfig.apiKey && firebaseConfig.authDomain &&
-  firebaseConfig.projectId && firebaseConfig.appId
+  firebaseConfig.apiKey && firebaseConfig.projectId && firebaseConfig.appId
 );
 
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
