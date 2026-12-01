@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Rafik Shorts",
+    "slug": "rafik-shorts",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.rafikshorts.app",
+      "versionCode": 1,
+      "permissions": ["READ_MEDIA_VIDEO"]
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Rafik Shorts needs photo library access so you can choose videos to post.",
+          "cameraPermission": "Rafik Shorts needs camera access when you choose to record a video.",
+          "microphonePermission": "Rafik Shorts needs microphone access when recording video with sound."
+        }
+      ]
+    ]
+  }
+}
