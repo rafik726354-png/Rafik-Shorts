@@ -193,16 +193,39 @@ export default function App() {
 
   if (!authReady) return <SafeAreaView style={styles.safe}><View style={styles.center}><ActivityIndicator color="#35AFFF" /><Text style={styles.note}>অ্যাকাউন্ট যাচাই হচ্ছে...</Text></View></SafeAreaView>;
 
-  if (!user) return <SafeAreaView style={styles.safe}><StatusBar barStyle="light-content" />
+  if (!user) return <SafeAreaView style={styles.safe}>
+    <StatusBar barStyle="light-content" backgroundColor="#080B14" />
     <ScrollView contentContainerStyle={styles.authContainer} keyboardShouldPersistTaps="handled">
-      <Text style={styles.logo}>RAFIK <Text style={styles.logoBlue}>SHORTS</Text></Text>
-      <Text style={styles.heading}>{authMode === "signup" ? "নতুন অ্যাকাউন্ট খুলুন" : "লগইন করুন"}</Text>
-      {authMode === "signup" && <TextInput value={displayName} onChangeText={setDisplayName} placeholder="আপনার নাম" placeholderTextColor="#778199" style={styles.input} />}
-      <TextInput value={email} onChangeText={setEmail} placeholder="ইমেইল" placeholderTextColor="#778199" style={styles.input} autoCapitalize="none" keyboardType="email-address" />
-      <TextInput value={password} onChangeText={setPassword} placeholder="পাসওয়ার্ড (৬+ অক্ষর)" placeholderTextColor="#778199" style={styles.input} secureTextEntry />
-      <TouchableOpacity disabled={authBusy} style={styles.primaryButton} onPress={submitAuth}>{authBusy ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryText}>{authMode === "signup" ? "অ্যাকাউন্ট তৈরি" : "লগইন"}</Text>}</TouchableOpacity>
-      <TouchableOpacity style={styles.modeButton} onPress={() => setAuthMode(authMode === "signup" ? "login" : "signup")}><Text style={styles.modeText}>{authMode === "signup" ? "আগে অ্যাকাউন্ট আছে? লগইন" : "নতুন অ্যাকাউন্ট খুলুন"}</Text></TouchableOpacity>
-    </ScrollView></SafeAreaView>;
+      <View style={styles.authBrand}>
+        <View style={styles.authMark}><Text style={styles.authMarkText}>RS</Text></View>
+        <Text style={styles.logo}>RAFIK <Text style={styles.logoBlue}>SHORTS</Text></Text>
+        <Text style={styles.authTagline}>ছোট ভিডিও, বড় কমিউনিটি</Text>
+      </View>
+      <View style={styles.authCard}>
+        <Text style={styles.authEyebrow}>{authMode === "signup" ? "JOIN THE COMMUNITY" : "WELCOME BACK"}</Text>
+        <Text style={styles.authTitle}>{authMode === "signup" ? "নতুন অ্যাকাউন্ট খুলুন" : "আবার স্বাগতম"}</Text>
+        <Text style={styles.authSubtitle}>{authMode === "signup" ? "আপনার অ্যাকাউন্ট তৈরি করে ভিডিও কমিউনিটিতে যোগ দিন।" : "আপনার অ্যাকাউন্টে প্রবেশ করতে তথ্য দিন।"}</Text>
+        {authMode === "signup" && <>
+          <Text style={styles.fieldLabel}>আপনার নাম</Text>
+          <TextInput value={displayName} onChangeText={setDisplayName} placeholder="যে নামে পরিচিত হতে চান" placeholderTextColor="#7F8DA5" style={styles.input} />
+        </>}
+        <Text style={styles.fieldLabel}>ইমেইল ঠিকানা</Text>
+        <TextInput value={email} onChangeText={setEmail} placeholder="name@example.com" placeholderTextColor="#7F8DA5" style={styles.input} autoCapitalize="none" keyboardType="email-address" />
+        <Text style={styles.fieldLabel}>পাসওয়ার্ড</Text>
+        <TextInput value={password} onChangeText={setPassword} placeholder="কমপক্ষে ৬ অক্ষর" placeholderTextColor="#7F8DA5" style={styles.input} secureTextEntry />
+        <TouchableOpacity disabled={authBusy} style={[styles.primaryButton, authBusy && styles.buttonDisabled]} onPress={submitAuth}>
+          {authBusy ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryText}>{authMode === "signup" ? "অ্যাকাউন্ট তৈরি করুন  →" : "লগইন করুন  →"}</Text>}
+        </TouchableOpacity>
+        <View style={styles.authSwitch}>
+          <Text style={styles.authSwitchText}>{authMode === "signup" ? "আগে থেকেই অ্যাকাউন্ট আছে?" : "নতুন Rafik Shorts ব্যবহারকারী?"}</Text>
+          <TouchableOpacity onPress={() => setAuthMode(authMode === "signup" ? "login" : "signup")}>
+            <Text style={styles.modeText}>{authMode === "signup" ? " লগইন" : " অ্যাকাউন্ট খুলুন"}</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+      <Text style={styles.authFooter}>নিরাপদে যুক্ত থাকুন · আপনার কমিউনিটি, আপনার ভিডিও</Text>
+    </ScrollView>
+  </SafeAreaView>;
 
   const nav: Tab[] = ["Home", "Explore", "Upload", "Inbox", "Profile"];
   const visibleVideos = videos.filter(v => (v.caption || "").toLowerCase().includes(queryText.toLowerCase()) || (v.ownerName || "").toLowerCase().includes(queryText.toLowerCase()));
@@ -268,25 +291,57 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  safe:{flex:1,backgroundColor:"#080B14"}, center:{flex:1,alignItems:"center",justifyContent:"center"},
-  authContainer:{flexGrow:1,justifyContent:"center",padding:22}, header:{height:58,paddingHorizontal:18,flexDirection:"row",alignItems:"center",justifyContent:"space-between",borderBottomWidth:1,borderBottomColor:"#1B2335"},
-  brand:{color:"#fff",fontSize:19,fontWeight:"900",letterSpacing:1.2}, logo:{color:"#fff",fontSize:25,fontWeight:"900",marginBottom:24},logoBlue:{color:"#28A7FF"},
-  lang:{backgroundColor:"#17243A",paddingHorizontal:13,paddingVertical:7,borderRadius:16},langText:{color:"#D9ECFF",fontWeight:"700"},
-  content:{padding:18,paddingBottom:30,flexGrow:1},heading:{color:"#fff",fontSize:22,fontWeight:"800",marginBottom:14},
-  videoCard:{backgroundColor:"#111827",borderRadius:16,padding:12,marginBottom:16,borderWidth:1,borderColor:"#202D43"},
-  video:{height:360,width:"100%",backgroundColor:"#05070B",borderRadius:12},creator:{color:"#fff",fontWeight:"800",fontSize:15,marginTop:10},
-  caption:{color:"#C5CDDA",marginTop:5,lineHeight:21},actions:{flexDirection:"row",justifyContent:"space-between",marginTop:14,paddingTop:10,borderTopWidth:1,borderTopColor:"#263249"},
-  actionText:{color:"#D7E5F5",fontWeight:"700",paddingVertical:5},note:{color:"#9BA9BD",lineHeight:21,marginTop:8},
-  input:{color:"#fff",backgroundColor:"#141E30",borderWidth:1,borderColor:"#2A3A55",borderRadius:12,padding:14,marginTop:10},
-  primaryButton:{backgroundColor:"#168BE0",padding:15,borderRadius:13,alignItems:"center",marginTop:16},primaryText:{color:"#fff",fontWeight:"800",fontSize:15},
-  modeButton:{padding:14,alignItems:"center",marginTop:10},modeText:{color:"#55B8FF",fontWeight:"700"},smallText:{color:"#B7C9DD",marginTop:12},
-  warning:{color:"#EBCB88",backgroundColor:"#2A2419",padding:12,borderRadius:10,marginTop:16,lineHeight:20},
-  bottomNav:{height:66,borderTopWidth:1,borderTopColor:"#1B2335",backgroundColor:"#0D1320",flexDirection:"row",justifyContent:"space-around",alignItems:"center"},
-  navItem:{alignItems:"center",minWidth:55},navText:{color:"#8794A9",fontSize:22,fontWeight:"700"},navLabel:{color:"#8794A9",fontSize:10,marginTop:2},navActive:{color:"#35AFFF"},
-  avatar:{width:82,height:82,borderRadius:41,backgroundColor:"#168BE0",alignItems:"center",justifyContent:"center",alignSelf:"center",marginTop:28},
-  avatarText:{color:"#fff",fontSize:34,fontWeight:"900"},profileName:{color:"#fff",fontSize:20,fontWeight:"800",textAlign:"center",marginTop:14},
-  listItem:{backgroundColor:"#111827",padding:12,borderRadius:12,marginTop:10},message:{alignSelf:"flex-start",backgroundColor:"#17243A",padding:12,borderRadius:12,marginTop:8,maxWidth:"85%"},
-  myMessage:{alignSelf:"flex-end",backgroundColor:"#164B76"},modal:{position:"absolute",top:0,left:0,right:0,bottom:0,backgroundColor:"#000B",justifyContent:"flex-end"},
-  modalPanel:{height:"72%",backgroundColor:"#0D1320",padding:16,borderTopLeftRadius:20,borderTopRightRadius:20},modalHeader:{flexDirection:"row",justifyContent:"space-between",alignItems:"center"},
+  safe:{flex:1,backgroundColor:"#080B14"},
+  center:{flex:1,alignItems:"center",justifyContent:"center"},
+  authContainer:{flexGrow:1,justifyContent:"center",paddingHorizontal:22,paddingVertical:36,backgroundColor:"#080B14"},
+  authBrand:{alignItems:"center",marginBottom:28},
+  authMark:{width:64,height:64,borderRadius:21,backgroundColor:"#147FD0",alignItems:"center",justifyContent:"center",marginBottom:14,borderWidth:1,borderColor:"#4AB7FF"},
+  authMarkText:{color:"#fff",fontSize:22,fontWeight:"900",letterSpacing:1},
+  logo:{color:"#fff",fontSize:25,fontWeight:"900",letterSpacing:1.5,marginBottom:4},
+  logoBlue:{color:"#36B4FF"},
+  authTagline:{color:"#8FA4BE",fontSize:13,letterSpacing:0.4},
+  authCard:{backgroundColor:"#101A2A",borderWidth:1,borderColor:"#263B56",borderRadius:24,padding:22,shadowColor:"#000",shadowOpacity:0.28,shadowRadius:18,elevation:8},
+  authEyebrow:{color:"#42B7FF",fontSize:10,fontWeight:"900",letterSpacing:2,marginBottom:10},
+  authTitle:{color:"#fff",fontSize:25,fontWeight:"900",marginBottom:7},
+  authSubtitle:{color:"#91A2B9",fontSize:13,lineHeight:20,marginBottom:16},
+  fieldLabel:{color:"#D8E5F4",fontSize:12,fontWeight:"700",marginTop:13,marginBottom:0},
+  authFooter:{color:"#687B94",fontSize:11,textAlign:"center",marginTop:22,letterSpacing:0.2},
+  authSwitch:{flexDirection:"row",justifyContent:"center",alignItems:"center",flexWrap:"wrap",marginTop:18},
+  authSwitchText:{color:"#93A5BB",fontSize:12},
+  header:{height:60,paddingHorizontal:18,flexDirection:"row",alignItems:"center",justifyContent:"space-between",borderBottomWidth:1,borderBottomColor:"#1B2B41",backgroundColor:"#0C1422"},
+  brand:{color:"#fff",fontSize:19,fontWeight:"900",letterSpacing:1.4},
+  lang:{backgroundColor:"#172B43",paddingHorizontal:14,paddingVertical:8,borderRadius:18,borderWidth:1,borderColor:"#294663"},
+  langText:{color:"#D9ECFF",fontWeight:"800",fontSize:12},
+  content:{padding:18,paddingBottom:34,flexGrow:1},
+  heading:{color:"#fff",fontSize:23,fontWeight:"900",marginBottom:15,letterSpacing:0.1},
+  videoCard:{backgroundColor:"#111D2D",borderRadius:20,padding:12,marginBottom:18,borderWidth:1,borderColor:"#263B54",elevation:3},
+  video:{height:390,width:"100%",backgroundColor:"#05070B",borderRadius:15,overflow:"hidden"},
+  creator:{color:"#F4F8FF",fontWeight:"800",fontSize:15,marginTop:12},
+  caption:{color:"#C5D2E2",marginTop:6,lineHeight:22,fontSize:13},
+  actions:{flexDirection:"row",justifyContent:"space-between",marginTop:15,paddingTop:12,borderTopWidth:1,borderTopColor:"#293A50"},
+  actionText:{color:"#D9E9F8",fontWeight:"800",paddingVertical:6,fontSize:13},
+  note:{color:"#9BAEC4",lineHeight:21,marginTop:9,fontSize:13},
+  input:{color:"#fff",backgroundColor:"#0B1422",borderWidth:1,borderColor:"#30445F",borderRadius:13,paddingHorizontal:14,paddingVertical:14,marginTop:8,fontSize:14},
+  primaryButton:{backgroundColor:"#168FE5",paddingVertical:16,paddingHorizontal:16,borderRadius:14,alignItems:"center",justifyContent:"center",marginTop:20,minHeight:52},
+  buttonDisabled:{opacity:0.65},
+  primaryText:{color:"#fff",fontWeight:"900",fontSize:14,letterSpacing:0.2},
+  modeButton:{padding:14,alignItems:"center",marginTop:10},
+  modeText:{color:"#51B9FF",fontWeight:"800",fontSize:13},
+  smallText:{color:"#B7C9DD",marginTop:12,fontSize:12},
+  warning:{color:"#F0D39B",backgroundColor:"#2A2419",padding:13,borderRadius:12,marginTop:16,lineHeight:20,borderWidth:1,borderColor:"#54452A"},
+  bottomNav:{height:72,borderTopWidth:1,borderTopColor:"#20324A",backgroundColor:"#0C1422",flexDirection:"row",justifyContent:"space-around",alignItems:"center",paddingBottom:5},
+  navItem:{alignItems:"center",justifyContent:"center",minWidth:58,paddingVertical:5},
+  navText:{color:"#879BB4",fontSize:23,fontWeight:"800"},
+  navLabel:{color:"#879BB4",fontSize:10,marginTop:3,fontWeight:"700"},
+  navActive:{color:"#40B6FF"},
+  avatar:{width:88,height:88,borderRadius:44,backgroundColor:"#168BE0",alignItems:"center",justifyContent:"center",alignSelf:"center",marginTop:30,borderWidth:3,borderColor:"#4AB7FF"},
+  avatarText:{color:"#fff",fontSize:34,fontWeight:"900"},
+  profileName:{color:"#fff",fontSize:21,fontWeight:"900",textAlign:"center",marginTop:15},
+  listItem:{backgroundColor:"#111D2D",padding:15,borderRadius:15,marginTop:11,borderWidth:1,borderColor:"#263B54"},
+  message:{alignSelf:"flex-start",backgroundColor:"#172A42",padding:13,borderRadius:15,marginTop:9,maxWidth:"85%",borderWidth:1,borderColor:"#29435F"},
+  myMessage:{alignSelf:"flex-end",backgroundColor:"#124D78",borderColor:"#2479AE"},
+  modal:{position:"absolute",top:0,left:0,right:0,bottom:0,backgroundColor:"#000C",justifyContent:"flex-end"},
+  modalPanel:{height:"74%",backgroundColor:"#0D1726",padding:18,borderTopLeftRadius:24,borderTopRightRadius:24,borderWidth:1,borderColor:"#2A405A"},
+  modalHeader:{flexDirection:"row",justifyContent:"space-between",alignItems:"center"},
   commentList:{flex:1}
 });
