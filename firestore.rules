@@ -4,7 +4,7 @@ service cloud.firestore {
     function signedIn() { return request.auth != null; }
     function own(uid) { return signedIn() && request.auth.uid == uid; }
     match /users/{userId} {
-      allow read: if signedIn();
+      allow read: if own(userId);
       allow create: if own(userId) && request.resource.data.uid == request.auth.uid
         && request.resource.data.keys().hasOnly(['uid','displayName','email','createdAt','creatorLevel'])
         && request.resource.data.creatorLevel == 1;
@@ -13,6 +13,17 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName']);
       allow delete: if false;
     }
+    match /publicProfiles/{userId} {
+      allow read: if signedIn();
+      allow create: if own(userId)
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid','displayName']);
+      allow update: if own(userId)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName']);
+      allow delete: if false;
+    }
+
     match /videos/{videoId} {
       allow read: if signedIn();
       allow create: if signedIn() && request.resource.data.ownerUid == request.auth.uid
